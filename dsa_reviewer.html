@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Pre-Mid Reviewer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --card2: #22263a;
+    --accent: #7c6af7;
+    --accent2: #38d9a9;
+    --accent3: #f7a34b;
+    --accent4: #f06595;
+    --text: #e8eaf6;
+    --muted: #8b91b0;
+    --border: #2e3350;
+    --green: #38d9a9;
+    --red: #f06595;
+    --yellow: #f7a34b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  nav {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0.9rem 0.8rem;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  nav a:hover, nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 2rem 1.25rem 6rem; }
+
+  .hero { text-align: center; padding: 2.5rem 0 1.5rem; }
+  .hero-chip {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    padding: 3px 12px;
+    border-radius: 2px;
+    margin-bottom: 0.9rem;
+    text-transform: uppercase;
+  }
+  .hero h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); margin-top: 0.4rem; font-size: 14px; }
+
+  section { margin-top: 3.5rem; scroll-margin-top: 56px; }
+  .sec-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent3);
+    margin: 2rem 0 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  h3::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 16px;
+    background: var(--accent3);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  p { margin-bottom: 0.65rem; color: var(--text); }
+
+  .qbox {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin: 1rem 0;
+    overflow: hidden;
+  }
+  .qbox-q {
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    background: rgba(124,106,247,0.05);
+  }
+  .q-tag {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .qbox-q p { margin: 0; font-weight: 600; color: var(--text); }
+  .qbox-body { padding: 1rem 1.1rem; }
+
+  .reveal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 0.75rem;
+    transition: all 0.2s;
+  }
+  .reveal-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .answer-box {
+    display: none;
+    background: rgba(56,217,169,0.06);
+    border: 1px solid rgba(56,217,169,0.25);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    margin-top: 0.75rem;
+  }
+  .answer-box.show { display: block; }
+  .answer-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .answer-box .ans {
+    font-weight: 700;
+    color: var(--accent2);
+    font-size: 1rem;
+    font-family: 'Space Mono', monospace;
+  }
+  .answer-box p { font-size: 13px; color: var(--muted); margin-top: 0.4rem; margin-bottom: 0; }
+
+  .concept {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+    margin: 0.75rem 0;
+  }
+  .concept-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text); }
+
+  .callout {
+    border-left: 3px solid;
+    padding: 0.85rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 0.85rem 0;
+    background: rgba(255,255,255,0.025);
+  }
+  .callout.tip { border-color: var(--accent2); }
+  .callout.warn { border-color: var(--yellow); }
+  .callout.info { border-color: var(--accent); }
+  .callout-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .callout.tip .callout-label { color: var(--accent2); }
+  .callout.warn .callout-label { color: var(--yellow); }
+  .callout.info .callout-label { color: var(--accent); }
+
+  pre, .trace {
+    background: #090b11;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 12.5px;
+    overflow-x: auto;
+    margin: 0.65rem 0;
+    line-height: 1.9;
+    white-space: pre;
+  }
+  .cm { color: var(--muted); font-style: italic; }
+  .hi { color: var(--accent2); font-weight: 700; }
+  .val { color: var(--accent3); }
+  .op { color: var(--accent4); }
+  .kw { color: var(--accent); }
+  code {
+    background: rgba(124,106,247,0.15);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12.5px;
+  }
+
+  .steps { list-style: none; counter-reset: s; }
+  .steps li {
+    counter-increment: s;
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+    align-items: flex-start;
+  }
+  .steps li::before {
+    content: counter(s);
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 9px;
+    border-radius: 4px;
+  }
+  .bg { background: rgba(56,217,169,0.15); color: var(--green); }
+  .br { background: rgba(240,101,149,0.15); color: var(--red); }
+  .by { background: rgba(247,163,75,0.15); color: var(--yellow); }
+  .bp { background: rgba(124,106,247,0.15); color: var(--accent); }
+
+  .clist { list-style: none; }
+  .clist li { padding: 0.25rem 0; display: flex; gap: 0.6rem; align-items: flex-start; }
+  .clist li::before { flex-shrink: 0; margin-top: 3px; font-weight: 700; }
+  .clist li.y::before { content: 'TRUE'; color: var(--green); font-family: 'Space Mono', monospace; font-size: 10px; background: rgba(56,217,169,0.12); padding: 1px 5px; border-radius: 3px; }
+  .clist li.n::before { content: 'FALSE'; color: var(--red); font-family: 'Space Mono', monospace; font-size: 10px; background: rgba(240,101,149,0.12); padding: 1px 5px; border-radius: 3px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 13.5px; }
+  thead tr { background: var(--card2); }
+  th {
+    text-align: left; padding: 0.55rem 0.85rem;
+    color: var(--muted); font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  td { padding: 0.55rem 0.85rem; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .tbl-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 0.75rem 0; }
+
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+  @media(max-width:580px){ .g2 { grid-template-columns: 1fr; } }
+
+  .qr {
+    background: linear-gradient(135deg, rgba(124,106,247,0.08), rgba(56,217,169,0.04));
+    border: 1px solid rgba(124,106,247,0.35);
+    border-radius: 10px;
+    padding: 1.2rem 1.3rem;
+  }
+  .qr h4 {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.65rem;
+  }
+
+  .note {
+    display: inline-block;
+    background: rgba(247,163,75,0.12);
+    color: var(--yellow);
+    border: 1px solid rgba(247,163,75,0.3);
+    border-radius: 6px;
+    font-size: 11px;
+    padding: 1px 8px;
+    margin-left: 6px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#cursor">1. Cursor List</a>
+  <a href="#linkedlist">2. Linked List</a>
+  <a href="#stackqueue">3. Stack & Queue</a>
+  <a href="#circqueue">4. Circular Queue</a>
+  <a href="#complexity">5. Time Complexity</a>
+  <a href="#memory">6. Memory</a>
+  <a href="#codeprob">7. Code Problems</a>
+  <a href="#stackimpl">8. Stack Impl</a>
+  <a href="#cursorqueue">9. Cursor Queue</a>
+  <a href="#combo">10. Combo List</a>
+  <a href="#summary">Summary</a>
+</nav>
+
+<div class="container">
+
+<div class="hero">
+  <div class="hero-chip">DSA · Pre-Midterm</div>
+  <h1>DSA <span>Reviewer</span></h1>
+  <p>Every question from the file — cleaner explanations. Try answering before revealing!</p>
+</div>
+
+<!-- ═══ 1. CURSOR ═══ -->
+<section id="cursor">
+  <div class="sec-label">Section 01</div>
+  <h2>Cursor-Based List Implementation</h2>
+
+  <div class="concept">
+    <div class="concept-title">What is cursor-based implementation?</div>
+    It simulates pointers using arrays. Instead of real memory pointers, array indices act as "pointers" to link elements.<br><br>
+    <strong>box[]</strong> — stores the actual values &nbsp;|&nbsp;
+    <strong>next[]</strong> — stores the index of the next element<br>
+    <strong>next[0]</strong> = index of the first element &nbsp;|&nbsp;
+    <strong>next[x] = 0</strong> = marks the last element
+  </div>
+
+  <h3>The Example Array</h3>
+  <pre>Index:  0   1   2   3   4   5   6   7   8   9
+box:   [?] [A] [B] [C] [D] [E] [F] [G] [H] [I]
+next:  [1] [3] [?] [5] [?] [7] [?] [9] [?] [0]</pre>
+
+  <div class="callout info">
+    <div class="callout-label">How to follow the chain</div>
+    next[0]=1 → box[1]='<strong>A</strong>' → next[1]=3 → box[3]='<strong>C</strong>' → next[3]=5 → box[5]='<strong>E</strong>' → next[5]=7 → box[7]='<strong>G</strong>' → next[7]=9 → box[9]='<strong>I</strong>' → next[9]=0 (STOP)<br><br>
+    <strong>Logical list order: A → C → E → G → I</strong> (only 5 elements even though array has 10 slots!)
+  </div>
+
+  <h3>Question Type 1 — Finding Elements</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>What is the second element of the list?</p></div>
+    <div class="qbox-body">
+      <ul class="steps">
+        <li>Start: <code>next[0] = 1</code> → 1st element is at index 1</li>
+        <li><code>box[1] = 'A'</code> → this is the 1st element</li>
+        <li><code>next[1] = 3</code> → 2nd element is at index 3</li>
+        <li><code>box[3] = 'C'</code> → this is the 2nd element ✓</li>
+      </ul>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">C</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Question Type 2 — Finding the Middle Element</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>What is the middle element of the list?</p></div>
+    <div class="qbox-body">
+      <ul class="steps">
+        <li>Follow the chain and count: A → C → E → G → I = <strong>5 elements</strong></li>
+        <li>Middle position = (5+1)/2 = <strong>3rd element</strong></li>
+        <li>Count again: 1st=A, 2nd=C, 3rd=<strong>E</strong></li>
+      </ul>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">E</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Question Type 3 — Insertion Operations</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>When element "I" is inserted between the 4th and 5th elements, what is <code>next[9]</code>?</p></div>
+    <div class="qbox-body">
+      <p>Element "I" is stored at index 9. It needs to point to what was previously the 5th element.</p>
+      <pre><span class="cm">BEFORE insertion:</span>
+4th element (G at index 7) → next[7] points to 5th element
+
+<span class="cm">AFTER insertion:</span>
+4th element G (index 7)  → next[7] = 9     <span class="cm">(now points to new "I")</span>
+New element I (index 9)  → next[9] = <span class="hi">?</span>     <span class="cm">(must point to old 5th element)</span></pre>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">next[9] = 2</div>
+        <p>Index 2 holds the old 5th element. "I" at index 9 must point there to keep the chain intact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 2. LINKED LIST ═══ -->
+<section id="linkedlist">
+  <div class="sec-label">Section 02</div>
+  <h2>Linked List Operations</h2>
+
+  <h3>Singly Linked List Insertion</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>Insert Philadelphia between New York and Washington DC. What are the resulting pointer values for New York and Philadelphia?</p></div>
+    <div class="qbox-body">
+      <pre><span class="cm">BEFORE:</span>
+New York (ptr: 90) → Washington DC (ptr: 70) → Miami (ptr: 50)
+
+<span class="cm">Philadelphia is created at ptr: 110</span>
+
+<span class="cm">STEPS — order matters!</span>
+<span class="hi">Step 1:</span> Philadelphia→next = <span class="val">70</span>   <span class="cm">← point to Washington DC FIRST</span>
+<span class="hi">Step 2:</span> NewYork→next    = <span class="val">110</span>  <span class="cm">← then redirect New York to Philadelphia</span>
+
+<span class="cm">AFTER:</span>
+New York (90) → Philadelphia (110) → Washington DC (70) → Miami (50)</pre>
+      <div class="callout warn">
+        <div class="callout-label">⚠️ Order matters!</div>
+        Always set the new node's next pointer <em>before</em> updating the predecessor. If you do it backwards, you lose the reference to Washington DC and the rest of the list.
+      </div>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">New York = 110 &nbsp;|&nbsp; Philadelphia = 90</div>
+        <p>New York's next pointer changes to 110 (Philadelphia). Philadelphia's next pointer becomes 90 (the original next of New York, leading to Washington DC).</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Linked List Characteristics — True or False?</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>Which of the following statements about linked lists are TRUE?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <ul class="clist" style="margin-top:0.5rem">
+          <li class="y">The logical order may differ from physical order in memory</li>
+          <li class="y">Elements cannot be accessed directly/randomly</li>
+          <li class="y">Elements are NOT stored at contiguous memory locations</li>
+          <li class="y">Requires a self-referenced structure (a node contains a pointer to another node)</li>
+          <li class="n">"Elements can be accessed both sequentially AND randomly" — linked lists only support <strong>sequential</strong> access. No jumping to index!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. STACK & QUEUE ═══ -->
+<section id="stackqueue">
+  <div class="sec-label">Section 03</div>
+  <h2>Stack and Queue Operations</h2>
+
+  <div class="g2">
+    <div class="concept">
+      <div class="concept-title">📦 Stack = LIFO</div>
+      <strong>Last In, First Out.</strong> Like a stack of plates — always take from the top.<br><br>
+      <code>push(x)</code> → adds to top<br>
+      <code>pop()</code> → removes from top
+    </div>
+    <div class="concept">
+      <div class="concept-title">🚶 Queue = FIFO</div>
+      <strong>First In, First Out.</strong> Like a line — first person in is first out.<br><br>
+      <code>enq(x)</code> → adds to rear<br>
+      <code>deq()</code> → removes from front
+    </div>
+  </div>
+
+  <h3>Stack & Queue Trace — Example 1</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>What is stored in <code>y</code> after this procedure?</p></div>
+    <div class="qbox-body">
+      <pre><span class="cm">Operation          Queue                Stack (right = top)</span>
+<span class="kw">enq(1)</span>             [1]                  []
+<span class="kw">enq(2)</span>             [1, 2]               []
+<span class="kw">push(3)</span>            [1, 2]               [3]
+<span class="kw">push(deq())</span>        [2]      <span class="hi">deq → 1</span>    [3, 1]
+<span class="kw">enq(4)</span>             [2, 4]               [3, 1]
+<span class="kw">push(deq())</span>        [4]      <span class="hi">deq → 2</span>    [3, 1, 2]
+<span class="kw">y ← pop()</span>          [4]      <span class="hi">pop → 2</span>    [3, 1]</pre>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">y = 2</div>
+        <p>The last push put 2 on top of the stack. pop() removes the topmost element, which is 2.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Stack & Queue Trace — Example 2</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>What is stored in <code>y</code> after this procedure?</p></div>
+    <div class="qbox-body">
+      <pre><span class="cm">Operation          Queue                Stack (right = top)</span>
+<span class="kw">enq(10)</span>            [10]                 []
+<span class="kw">enq(5)</span>             [10, 5]              []
+<span class="kw">push(20)</span>           [10, 5]              [20]
+<span class="kw">push(deq())</span>        [5]      <span class="hi">deq → 10</span>   [20, 10]
+<span class="kw">enq(15)</span>            [5, 15]              [20, 10]
+<span class="kw">push(deq())</span>        [15]     <span class="hi">deq → 5</span>    [20, 10, 5]
+<span class="kw">y ← pop()</span>          [15]     <span class="hi">pop → 5</span>    [20, 10]</pre>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">y = 5</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Stack Output Sequences</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>Which output sequence is possible using a single stack? Input pushed in order: A, B, C, D</p></div>
+    <div class="qbox-body">
+      <p><strong>Testing A, D, C, B:</strong></p>
+      <pre>Push A → Pop A  → output <span class="hi">A</span>    Stack: []
+Push B                           Stack: [B]
+Push C                           Stack: [B, C]
+Push D → Pop D  → output <span class="hi">D</span>    Stack: [B, C]
+Pop C           → output <span class="hi">C</span>    Stack: [B]
+Pop B           → output <span class="hi">B</span>    Stack: []
+<span class="hi">Output: A D C B  ← POSSIBLE ✓</span></pre>
+
+      <p><strong>Testing C, B, D, A:</strong></p>
+      <pre>Push A → Stack: [A]
+Push B → Stack: [A, B]
+Push C → Pop C → output C   Stack: [A, B]
+<span class="op">Next needed: B. To get B, we pop B — but then A pops too.</span>
+<span class="op">A comes out before D, which breaks the sequence. IMPOSSIBLE ✗</span></pre>
+
+      <div class="callout tip">
+        <div class="callout-label">Rule to remember</div>
+        Once items are in the stack, everything above them must come out first before you can reach what's below. You can't skip over items.
+      </div>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">A, D, C, B ✅ — POSSIBLE</div>
+        <div class="ans" style="margin-top:0.4rem">C, B, D, A ❌ — IMPOSSIBLE</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Register Exchange Using Stack</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>Which sequence of operations correctly exchanges the contents of registers GRi and GRj?</p></div>
+    <div class="qbox-body">
+      <p>Initially: <code>GRi = X</code>, <code>GRj = Y</code></p>
+      <pre><span class="kw">PUSH GRi</span>   → Stack: [X]
+<span class="kw">PUSH GRj</span>   → Stack: [X, Y]   <span class="cm">(Y is on top)</span>
+<span class="kw">POP GRi</span>    → GRi = <span class="hi">Y</span>,  Stack: [X]
+<span class="kw">POP GRj</span>    → GRj = <span class="hi">X</span>,  Stack: []
+<span class="hi">✅ GRi and GRj successfully swapped!</span></pre>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">PUSH GRi → PUSH GRj → POP GRi → POP GRj</div>
+        <p>The stack reverses order — GRj (pushed last) comes out first into GRi, and the original GRi value comes out into GRj.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Stack State After Operations</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>What does the stack look like after:<br>PUSH 1 → PUSH 5 → POP → PUSH 7 → PUSH 6 → PUSH 4 → POP → POP → PUSH 3?</p></div>
+    <div class="qbox-body">
+      <pre><span class="kw">PUSH 1</span>  → [1]
+<span class="kw">PUSH 5</span>  → [1, 5]
+<span class="kw">POP</span>     → [1]              <span class="cm">removed 5</span>
+<span class="kw">PUSH 7</span>  → [1, 7]
+<span class="kw">PUSH 6</span>  → [1, 7, 6]
+<span class="kw">PUSH 4</span>  → [1, 7, 6, 4]
+<span class="kw">POP</span>     → [1, 7, 6]       <span class="cm">removed 4</span>
+<span class="kw">POP</span>     → [1, 7]          <span class="cm">removed 6</span>
+<span class="kw">PUSH 3</span>  → [1, 7, 3]</pre>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">Final stack (bottom → top): 1, 7, 3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 4. CIRCULAR QUEUE ═══ -->
+<section id="circqueue">
+  <div class="sec-label">Section 04</div>
+  <h2>Circular Queue Operations</h2>
+
+  <div class="concept">
+    <div class="concept-title">Key Concepts</div>
+    A circular queue uses a fixed-size array with two pointers: <strong>Front/Start</strong> and <strong>Rear/End</strong>.<br>
+    When the rear reaches the last index, it wraps back to 0 using <strong>modulo</strong>:<br><br>
+    <code>next position = (current index + 1) % SIZE</code>
+  </div>
+
+  <h3>Empty & Full Conditions</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>For a circular queue with front pointer F and rear pointer R of size n — what are the conditions for empty and full?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">Empty: F == R</div>
+        <div class="ans" style="margin-top:0.4rem">Full: (R + 1) mod n == F</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Circular Queue Trace Problem</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>Queue size = 8. Initial state: Start=3, End=5 (elements at positions 3, 4, 5). Perform: enqueue 2 → dequeue 2 → enqueue 3 → dequeue 2. What are the final Start and End pointer values?</p></div>
+    <div class="qbox-body">
+      <pre><span class="hi">STEP 1 — Enqueue 2 values:</span>
+  End = (5+1)%8 = 6
+  End = (6+1)%8 = 7
+  → Start=3, End=<span class="val">7</span>   (elements at: 3,4,5,6,7)
+
+<span class="hi">STEP 2 — Dequeue 2 values:</span>
+  Start = (3+1)%8 = 4
+  Start = (4+1)%8 = 5
+  → Start=<span class="val">5</span>, End=7   (elements at: 5,6,7)
+
+<span class="hi">STEP 3 — Enqueue 3 values (wrap around!):</span>
+  End = (7+1)%8 = <span class="op">0  ← wraps to 0!</span>
+  End = (0+1)%8 = 1
+  End = (1+1)%8 = 2
+  → Start=5, End=<span class="val">2</span>   (elements at: 5,6,7,0,1,2)
+
+<span class="hi">STEP 4 — Dequeue 2 values:</span>
+  Start = (5+1)%8 = 6
+  Start = (6+1)%8 = 7
+  → Start=<span class="val">7</span>, End=2   (elements at: 7,0,1,2)</pre>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer (as given in reviewer)</div>
+        <div class="ans">Start Pointer = 6, End Pointer = 1</div>
+        <p>Note: The reviewer's listed answer may reflect different initial values. The modulo trace method shown above is the correct approach — apply it to whatever values appear on your actual exam.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 5. TIME COMPLEXITY ═══ -->
+<section id="complexity">
+  <div class="sec-label">Section 05</div>
+  <h2>Time Complexity Analysis</h2>
+
+  <div class="callout info">
+    <div class="callout-label">Quick Legend</div>
+    <strong>O(1)</strong> — constant time, instant regardless of N &nbsp;·&nbsp;
+    <strong>O(N)</strong> — time grows with list size &nbsp;·&nbsp;
+    <strong>O(N²)</strong> — very slow, nested-loop territory
+  </div>
+
+  <h3>Complexity Reference Tables</h3>
+
+  <p><strong>Array Implementation:</strong></p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Operation</th><th>Complexity</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Access Mth element</td><td><span class="badge bg">O(1)</span></td><td>Direct index: <code>arr[M]</code></td></tr>
+        <tr><td>Search element</td><td><span class="badge by">O(N)</span></td><td>Must check each element</td></tr>
+        <tr><td>Insert at tail</td><td><span class="badge bg">O(1)</span></td><td>Place at <code>arr[length++]</code></td></tr>
+        <tr><td>Insert at middle</td><td><span class="badge by">O(N)</span></td><td>Must shift N/2 elements</td></tr>
+        <tr><td>Delete first</td><td><span class="badge by">O(N)</span></td><td>Must shift all N elements left</td></tr>
+        <tr><td>Insert in sorted position</td><td><span class="badge by">O(N)</span></td><td>Find position O(N) + shift O(N)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Linked List Implementation:</strong></p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Operation</th><th>Complexity</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Access Mth element</td><td><span class="badge by">O(N)</span></td><td>Must traverse M nodes</td></tr>
+        <tr><td>Search element</td><td><span class="badge by">O(N)</span></td><td>Must traverse list</td></tr>
+        <tr><td>Insert at front</td><td><span class="badge bg">O(1)</span></td><td>Just update head pointer</td></tr>
+        <tr><td>Insert at end</td><td><span class="badge by">O(N)</span></td><td>Must traverse to last node (no tail ptr)</td></tr>
+        <tr><td>Delete first</td><td><span class="badge bg">O(1)</span></td><td><code>head = head->next</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Cursor-Based (same behavior as Linked List):</strong></p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Operation</th><th>Complexity</th></tr></thead>
+      <tbody>
+        <tr><td>Delete first</td><td><span class="badge bg">O(1)</span></td></tr>
+        <tr><td>Insert at end</td><td><span class="badge by">O(N)</span></td></tr>
+        <tr><td>Access by position</td><td><span class="badge by">O(N)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Exam Questions — Time Complexity</h3>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q1</span><p>What is the time complexity of finding the Mth element in an array?</p></div>
+    <div class="qbox-body">
+      <p>Direct index access: <code>arr[M]</code> — no loop, just one step.</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">O(1)</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q2</span><p>What is the time complexity of searching for a non-existing element in an array?</p></div>
+    <div class="qbox-body">
+      <p>Must check <em>every</em> element to confirm it's not there — N checks worst case.</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">O(N)</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q3</span><p>What is the time complexity of inserting element M at the tail of an array with N elements?</p></div>
+    <div class="qbox-body">
+      <p><code>arr[N] = M; length++;</code> — just one step, no shifting.</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">O(1)</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q4</span><p>What is the time complexity of returning the Mth element from an array?</p></div>
+    <div class="qbox-body">
+      <p><code>return arr[M];</code> — direct access, one step.</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">O(1)</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q5</span><p>What is the time complexity of inserting M at the last position in a linked list (no tail pointer)?</p></div>
+    <div class="qbox-body">
+      <p>Must traverse from head all the way to the last node — up to N steps.</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">O(N)</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q6</span><p>What is the time complexity of deleting the 1st element in a cursor-based list?</p></div>
+    <div class="qbox-body">
+      <p><code>start = next[start];</code> — update one index value, one step.</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">O(1)</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q7</span><p>What is the time complexity of inserting M into a sorted array?</p></div>
+    <div class="qbox-body">
+      <p>Find the correct position: O(N). Then shift elements to make room: O(N). Total: O(N) + O(N).</p>
+      <div class="callout warn">
+        <div class="callout-label">⚠️ Discrepancy in reviewer</div>
+        The reviewer lists this as <strong>O(N²)</strong> but then notes it "should be O(N)." O(N)+O(N) = O(N) mathematically. Go with whatever your professor specifies in class.
+      </div>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer (listed in reviewer)</div>
+        <div class="ans">O(N²) <span class="note">verify with your prof</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 6. MEMORY ═══ -->
+<section id="memory">
+  <div class="sec-label">Section 06</div>
+  <h2>Memory Storage Concepts</h2>
+
+  <div class="g2">
+    <div class="concept">
+      <div class="concept-title">📚 Stack Memory</div>
+      <ul style="padding-left:1.1rem;margin-top:0.3rem">
+        <li>Stores local variables</li>
+        <li>Function call frames</li>
+        <li>Auto-managed (no free needed)</li>
+        <li>Fast, limited in size</li>
+      </ul>
+    </div>
+    <div class="concept">
+      <div class="concept-title">🏗️ Heap Memory</div>
+      <ul style="padding-left:1.1rem;margin-top:0.3rem">
+        <li>Dynamic allocation via <code>malloc()</code></li>
+        <li>Must manually <code>free()</code></li>
+        <li>Larger, slightly slower</li>
+      </ul>
+    </div>
+  </div>
+  <div class="concept" style="margin-top:0.75rem">
+    <div class="concept-title">💾 Code Segment</div>
+    Stores the program's instructions. Read-only — cannot be modified at runtime.
+  </div>
+
+  <h3>Where Are Variables Stored?</h3>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q1</span><p>Where is the variable L stored in a <strong>cursor-based list</strong>?</p></div>
+    <div class="qbox-body">
+      <p>L is declared as a local struct variable inside a function.</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">Stack</div>
+        <p>L is a local variable (a struct), so it lives in stack memory.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q2</span><p>Where is the variable L stored in a <strong>linked list</strong> (L is a pointer)?</p></div>
+    <div class="qbox-body">
+      <p>L is a pointer variable. The nodes it points to are created dynamically with <code>malloc()</code>.</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">L (the pointer variable) → Stack</div>
+        <div class="ans" style="margin-top:0.4rem">Nodes (the actual data) → Heap</div>
+        <p>The pointer itself is a local variable (stack). The nodes it points to were created with malloc (heap).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 7. CODE PROBLEMS ═══ -->
+<section id="codeprob">
+  <div class="sec-label">Section 07</div>
+  <h2>Code Analysis Problems</h2>
+
+  <h3>Problem 1 — Find Middle Element</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>What does this function output when given the list: 1 → 2 → 3 → 9 → 8 → 7 → 0 → 3 → 4?</p></div>
+    <div class="qbox-body">
+      <pre><span class="kw">void</span> test(List L) {
+    List p, q;
+    <span class="kw">if</span> (L != NULL) {
+        p = q = L;
+        <span class="kw">while</span> (p != NULL && p->link != NULL) {
+            p = p->link->link;  <span class="cm">// p moves 2 steps</span>
+            q = q->link;        <span class="cm">// q moves 1 step</span>
+        }
+        printf(<span class="val">"\n%c"</span>, q->elem);
+    }
+}</pre>
+      <div class="callout info">
+        <div class="callout-label">Fast & Slow Pointer Trick</div>
+        p moves 2 steps per iteration, q moves 1. When p reaches the end, q is at the exact middle. This works because p covers distance twice as fast.
+      </div>
+      <pre><span class="cm">Input: 1 → 2 → 3 → 9 → 8 → 7 → 0 → 3 → 4  (9 elements)</span>
+<span class="cm">           p    q</span>
+Start:     1    1
+Step 1:    3    2
+Step 2:    9    3
+Step 3:    7    9
+Step 4:    3    <span class="hi">8</span>
+Step 5: NULL    7  <span class="cm">(p stops, but q was at 8 before this step)</span>
+<span class="cm">Middle of 9 elements = 5th element = 8</span></pre>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">8</div></div>
+    </div>
+  </div>
+
+  <h3>Problem 2 — Recursive Print Pattern</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>What does this function output when given the list: O → R → A → N → G → E?</p></div>
+    <div class="qbox-body">
+      <pre><span class="kw">void</span> test(List L) {
+    <span class="kw">if</span> (L != NULL) {
+        printf(<span class="val">"%5c"</span>, L->elem);     <span class="cm">// print BEFORE recursing</span>
+        <span class="kw">if</span> (L->link != NULL) {
+            test(L->link->link);      <span class="cm">// skip one node, recurse</span>
+        }
+        printf(<span class="val">"%c"</span>, L->elem);       <span class="cm">// print AFTER returning</span>
+    }
+}</pre>
+      <p>Key: prints the element <em>before</em> recursing, skips one node each call, then prints the element <em>again</em> on the way back up.</p>
+      <pre><span class="kw">Call test(O):</span>
+  print <span class="hi">"O"</span>
+  <span class="kw">Call test(A):</span>  <span class="cm">(skips R)</span>
+    print <span class="hi">"A"</span>
+    <span class="kw">Call test(G):</span>  <span class="cm">(skips N)</span>
+      print <span class="hi">"G"</span>
+      G->link is NULL → no more recursion
+      print <span class="hi">"G"</span>   <span class="cm">← after return</span>
+    print <span class="hi">"A"</span>   <span class="cm">← after return</span>
+  print <span class="hi">"O"</span>   <span class="cm">← after return</span></pre>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">O A G G A O</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 8. STACK IMPLEMENTATION ═══ -->
+<section id="stackimpl">
+  <div class="sec-label">Section 08</div>
+  <h2>Stack Implementation Questions</h2>
+
+  <div class="concept">
+    <div class="concept-title">Setup: Stack array where index 0 stores the top pointer</div>
+    <pre style="margin-top:0.5rem"><span class="kw">#define</span> SIZE 0xA       <span class="cm">// SIZE = 10 (in hex)</span>
+<span class="kw">typedef unsigned char</span> elemType;
+<span class="kw">typedef</span> elemType Stack[SIZE];</pre>
+    <p style="margin-top:0.5rem"><code>S[0]</code> = index of the top element (0 = empty) &nbsp;|&nbsp; <code>S[1..9]</code> = actual stack data</p>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q1</span><p>What is the correct function header for <code>pushStk</code>?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">void pushStk(Stack S, elemType A)</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q2</span><p>What should the body of <code>topStk</code> return? (Return '*' if empty, otherwise the top element)</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">return (S[0] == 0) ? '*' : S[S[0]];</div>
+        <p>If S[0] is 0, stack is empty → return '*'. Otherwise S[0] is the index of the top, so S[S[0]] is the top element.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q3</span><p>What is the condition in <code>pushStk</code> to check the stack is <strong>not full</strong>?</p></div>
+    <div class="qbox-body">
+      <p>Stack is full when S[0] reaches SIZE-1 (=9).</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">if (S[0] != SIZE - 1)</div>
+        <p>Also accepted: <code>S[0] &lt; SIZE-1</code></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q4</span><p>What is the condition in <code>popStk</code> to check the stack is <strong>not empty</strong>?</p></div>
+    <div class="qbox-body">
+      <p>Stack is empty when S[0] = 0.</p>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">if (S[0] != 0)</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q5</span><p>What is the actual pop operation inside <code>popStk</code>?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">S[0]--;</div>
+        <p>Decrement the top pointer. The data isn't erased, just made inaccessible. Also valid: <code>--S[0];</code> or <code>S[0] -= 1;</code></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q6</span><p>What is the actual push operation inside <code>pushStk</code> to store element A?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">S[++S[0]] = A;</div>
+        <p>Increment S[0] first (to reserve the new slot), then store A at that new index.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 9. CURSOR QUEUE ═══ -->
+<section id="cursorqueue">
+  <div class="sec-label">Section 09</div>
+  <h2>Queue with Cursor-Based Implementation</h2>
+
+  <div class="concept">
+    <div class="concept-title">Queue Structure</div>
+    <pre><span class="kw">typedef struct</span> {
+    <span class="kw">int</span> start;    <span class="cm">// index of first node</span>
+    <span class="kw">int</span> end;      <span class="cm">// index of last node</span>
+    <span class="kw">int</span> cnt;      <span class="cm">// count of elements</span>
+    VHeap *vptr;  <span class="cm">// pointer to virtual heap</span>
+} Queue;</pre>
+  </div>
+
+  <h3>initQueue Function</h3>
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Q</span><p>Why does <code>initQueue</code> set <code>start</code> and <code>end</code> to <code>-1</code> instead of <code>0</code>?</p></div>
+    <div class="qbox-body">
+      <pre><span class="kw">Queue</span> initQueue(VHeap *V) {
+    Queue Q;
+    Q.start = <span class="val">-1</span>;   <span class="cm">// empty — no valid index</span>
+    Q.end   = <span class="val">-1</span>;   <span class="cm">// empty</span>
+    Q.cnt   =  <span class="val">0</span>;   <span class="cm">// no elements yet</span>
+    Q.vptr  =  V;   <span class="cm">// link to virtual heap</span>
+    <span class="kw">return</span> Q;
+}</pre>
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">-1 is a sentinel for "no valid index" — signals the queue is empty</div>
+        <p>Valid array indices start at 0, so -1 safely means "nothing here yet" without conflicting with any real index.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>removeFirst Function</h3>
+  <div class="concept">
+    <div class="concept-title">What removeFirst does, step by step:</div>
+    <ul class="steps" style="margin-top:0.5rem">
+      <li>Check queue is not empty: <code>Q->start != -1</code></li>
+      <li>Save first node's index: <code>ndx = Q->start</code></li>
+      <li>Advance start pointer: <code>Q->start = VSpace[ndx].link</code></li>
+      <li>Copy student data out: <code>S = VSpace[ndx].stud</code></li>
+      <li>Return node back to available list: <code>VSpace[ndx].link = availList; firstAvail = ndx</code></li>
+      <li>Decrement count. If queue is now empty, set <code>Q->end = -1</code></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 10. COMBO LIST ═══ -->
+<section id="combo">
+  <div class="sec-label">Section 10</div>
+  <h2>Combo List Problem</h2>
+
+  <div class="concept">
+    <div class="concept-title">The Problem Setup</div>
+    <strong>Given:</strong> DCISM linked list with BSCS, BSIS, BSIT, BSMath students.<br>
+    <strong>Goal:</strong> Extract BSCS into <code>combo.CS</code> (Linked List) and BSIT into <code>combo.IT</code> (Array). Leave the rest in DCISM.
+  </div>
+
+  <h3>Fill in the Blanks</h3>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Blank B</span><p>How do you initialize <code>dcism.CS</code>?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">dcism.CS = NULL;</div><p>An empty linked list starts at NULL — no nodes yet.</p></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Blank C</span><p>How do you allocate memory for the IT array struct?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">dcism.IT = (ArrayList)malloc(sizeof(struct cell));</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Blank D</span><p>How do you initialize the array element counter?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box"><div class="answer-label">Answer</div><div class="ans">dcism.IT->ctr = 0;</div></div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Blanks E & F</span><p>What are the conditions to check if the current node is BSCS (E) or BSIT (F)?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">E: strcmp("BSCS", (*trav)->stud.course) == 0</div>
+        <div class="ans" style="margin-top:0.4rem">F: strcmp("BSIT", (*trav)->stud.course) == 0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Blanks G & H</span><p>How do you insert a BSCS node at the front of the CS linked list?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">G: temp->link = dcism.CS;</div>
+        <div class="ans" style="margin-top:0.4rem">H: dcism.CS = temp;</div>
+        <p>Point new node to current head first, then update head to new node. Same rule as linked list insertion — don't lose the reference!</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="qbox">
+    <div class="qbox-q"><span class="q-tag">Blanks I & J</span><p>How do you add a BSIT student to the IT array and update the counter?</p></div>
+    <div class="qbox-body">
+      <button class="reveal-btn" onclick="toggle(this)">▶ Show Answer</button>
+      <div class="answer-box">
+        <div class="answer-label">Answer</div>
+        <div class="ans">I: dcism.IT->studs[dcism.IT->ctr] = temp->stud;</div>
+        <div class="ans" style="margin-top:0.4rem">J: dcism.IT->ctr++;</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-label">Key Insight</div>
+    For <strong>BSCS</strong>: move the actual node (no malloc, no copy, just redirect pointers — the node itself moves to the new list).<br>
+    For <strong>BSIT</strong>: copy the student data into the array, then <code>free()</code> the original node since the array now holds the data.
+  </div>
+</section>
+
+<!-- ═══ SUMMARY ═══ -->
+<section id="summary">
+  <div class="sec-label">Summary</div>
+  <h2>Quick Reference & Formulas</h2>
+
+  <div class="g2">
+    <div class="qr">
+      <h4>Stack (LIFO)</h4>
+      <ul class="clist">
+        <li class="y">push(x) adds to top</li>
+        <li class="y">pop() removes from top</li>
+        <li class="y">Empty: S[0] == 0</li>
+        <li class="y">Full: S[0] == SIZE-1</li>
+      </ul>
+      <pre style="margin-top:0.75rem;font-size:11.5px">Push: S[++S[0]] = A;
+Pop:  S[0]--;</pre>
+    </div>
+    <div class="qr">
+      <h4>Circular Queue (FIFO)</h4>
+      <ul class="clist">
+        <li class="y">enq adds to rear</li>
+        <li class="y">deq removes from front</li>
+        <li class="y">Empty: F == R</li>
+        <li class="y">Full: (R+1) % n == F</li>
+      </ul>
+      <pre style="margin-top:0.75rem;font-size:11.5px">Next pos: (index+1) % SIZE</pre>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:1.25rem">
+    <table>
+      <thead><tr><th>Concept</th><th>Key Rule</th></tr></thead>
+      <tbody>
+        <tr><td>Linked list insertion</td><td><code>newNode->next = current->next;</code> then <code>current->next = newNode;</code></td></tr>
+        <tr><td>Circular queue wrap</td><td><code>(index + 1) % size</code></td></tr>
+        <tr><td>Cursor list traversal</td><td>Follow next[] from next[0]; stop when next[x] == 0</td></tr>
+        <tr><td>Find middle of list</td><td>Fast/slow pointer: p moves 2, q moves 1 — when p ends, q = middle</td></tr>
+        <tr><td>Local variable storage</td><td>Stack memory</td></tr>
+        <tr><td>malloc() / dynamic nodes</td><td>Heap memory</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Common Mistakes to Avoid ❌</h3>
+  <ul class="clist">
+    <li class="n">Confusing FIFO (Queue) and LIFO (Stack)</li>
+    <li class="n">Forgetting circular queue uses modulo to wrap around</li>
+    <li class="n">Not checking empty/full conditions before push/pop/enq/deq</li>
+    <li class="n">Setting new node's next pointer in the wrong order during insertion — you'll lose the rest of the list!</li>
+    <li class="n">Thinking arrays are O(1) for everything — insert/delete at the front is O(N) because of shifting</li>
+    <li class="n">Forgetting to set end = -1 when queue becomes empty in cursor queue</li>
+    <li class="n">Not handling edge cases: empty list, single element, full stack</li>
+  </ul>
+
+  <div class="callout tip" style="margin-top:1.5rem">
+    <div class="callout-label">🎯 Exam Strategy</div>
+    For every trace problem (stack, queue, cursor list): <strong>write each step on paper</strong>, don't do it in your head. For code analysis problems: trace with the exact input given, one line at a time. You've reviewed everything — good luck! 💪
+  </div>
+</section>
+
+</div>
+
+<script>
+  function toggle(btn) {
+    const box = btn.nextElementSibling;
+    const shown = box.classList.contains('show');
+    box.classList.toggle('show');
+    btn.textContent = shown ? '▶ Show Answer' : '▼ Hide Answer';
+  }
+
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (a) { a.classList.add('active'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+      }
+    });
+  }, { threshold: 0.25 });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
